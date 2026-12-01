@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teknisi | SiRawat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link href="assets/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="shell">
+  <!-- Sidebar diisi otomatis oleh assets/js/common.js -->
+  <aside class="side" id="sidebar"></aside>
+
+  <main class="main">
+    <div class="between"><h1 id="judulHalaman"></h1><span class="text-mut">Minggu, 29 November 2026</span></div>
+
+    <div class="two-col" data-bagian="tugas">
+      <section class="panel col-narrow"><h2>Daftar tugas</h2><div class="d-grid gap-3" id="daftarTugas"></div></section>
+
+      <div class="col-wide d-grid gap-3">
+        <!-- FORM HASIL PEMERIKSAAN -->
+        <form class="panel" id="formPeriksa" hidden>
+          <div class="between"><h2 id="judulPeriksa"></h2><span class="pill" id="sumberPeriksa"></span></div>
+          <div class="inline" id="areaKondisiBaik">
+            <button class="btn" type="button" id="btnBaik">Kondisi baik, selesaikan jadwal</button>
+            <span class="text-mut small">Isi formulir di bawah hanya jika aset rusak.</span>
+          </div>
+          <div class=""><label class="form-label" for="diagnosa">Diagnosa kerusakan</label><textarea class="form-control" id="diagnosa" rows="2" required></textarea></div>
+          <div class=""><label class="form-label" for="tindakan">Tindakan perbaikan</label><textarea class="form-control" id="tindakan" rows="2" required></textarea></div>
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label" for="vendor">Vendor (opsional)</label><select class="form-select" id="vendor"></select></div>
+            <div class="col-md-6"><label class="form-label" for="jasa">Biaya jasa (Rp)</label><input class="form-control" id="jasa" type="number" min="0" value="0"></div>
+          </div>
+          <p class="fw-semibold">Suku cadang yang dipakai</p>
+          <div id="daftarPart" class="d-grid gap-2"></div>
+          <div class="between"><div><p class="text-mut small">Estimasi total biaya</p><p class="angka" id="estimasi"></p></div><span id="rute"></span></div>
+          <button class="btn btn-primary" type="submit" id="btnSimpanKerja"></button>
+        </form>
+
+        <section class="panel"><h2>Pekerjaan perbaikan</h2><div class="d-grid gap-3" id="daftarKerja"></div></section>
+      </div>
+    </div>
+
+    <!-- SUKU CADANG -->
+    <section class="panel" data-bagian="stok">
+      <div class="table-responsive"><table class="table">
+          <thead><tr><th>Kode</th><th>Nama suku cadang</th><th>Stok</th><th>Harga satuan</th><th>Keterangan</th></tr></thead>
+          <tbody id="tabelStok"></tbody>
+        </table></div>
+    </section>
+  </main>
+</div>
+<div class="notif" id="notif" role="status"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/teknisi.js"></script>
+</body>
+</html>

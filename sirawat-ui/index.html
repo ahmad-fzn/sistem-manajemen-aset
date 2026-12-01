@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk | SiRawat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link href="assets/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="login">
+  <div class="login-hero">
+    <span class="tag-aset align-self-start">SiRawat</span>
+    <p class="judul">Aset terawat sebelum sempat rusak parah.</p>
+    <p class="fs-6">Sistem pengolahan data dan penjadwalan pemeliharaan aset sarana prasarana berbasis web.</p>
+  </div>
+  <div class="login-form">
+    <form class="w-100 d-grid gap-3" id="formLogin" style="max-width: 360px">
+      <h1>Masuk ke akun Anda</h1>
+      <p id="pesanSukses" role="status"></p>
+      <div><label class="form-label" for="username">Username</label>
+        <input class="form-control" id="username" autocomplete="username" required></div>
+      <div><label class="form-label" for="password">Password</label>
+        <input class="form-control" id="password" type="password" autocomplete="current-password" required></div>
+      <p id="pesanError" role="alert"></p>
+      <button class="btn btn-primary" type="submit">Masuk</button>
+      <p>Belum punya akun? <a href="register.html">Daftar di sini</a></p>
+    </form>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/login.js"></script>
+</body>
+</html>

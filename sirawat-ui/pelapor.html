@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pelapor | SiRawat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link href="assets/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="shell">
+  <!-- Sidebar diisi otomatis oleh assets/js/common.js -->
+  <aside class="side" id="sidebar"></aside>
+
+  <main class="main">
+    <div class="between"><h1 id="judulHalaman"></h1><span class="text-mut">Minggu, 29 November 2026</span></div>
+
+    <div class="two-col" data-bagian="lapor">
+      <!-- FORM LAPORAN -->
+      <form class="panel col-narrow" id="formLapor">
+        <h2>Laporkan kerusakan</h2>
+        <div class=""><label class="form-label" for="aset">Aset</label><select class="form-select" id="aset"></select></div>
+        <div class="inline" id="infoAset"></div>
+        <div id="peringatanGanda"></div>
+        <div class=""><label class="form-label" for="keluhan">Keluhan kerusakan</label><textarea class="form-control" id="keluhan" rows="2" required placeholder="Contoh: AC menyala tetapi tidak dingin"></textarea></div>
+        <div class=""><label class="form-label" for="prioritas">Prioritas</label><select class="form-select" id="prioritas"><option value="rendah">Rendah</option><option value="sedang" selected>Sedang</option><option value="darurat">Darurat</option></select></div>
+        <div class=""><label class="form-label" for="foto">Foto bukti</label><input class="form-control" id="foto" type="file" accept="image/*"></div>
+        <button class="btn btn-primary" type="submit">Kirim laporan</button>
+      </form>
+      <!-- PELACAK TIKET -->
+      <section class="panel col-wide"><h2>Lacak tiket saya</h2><div class="d-grid gap-3" id="daftarTiket"></div></section>
+    </div>
+  </main>
+</div>
+<div class="notif" id="notif" role="status"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/pelapor.js"></script>
+</body>
+</html>

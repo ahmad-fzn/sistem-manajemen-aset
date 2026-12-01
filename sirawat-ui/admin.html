@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Sarpras | SiRawat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link href="assets/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="shell">
+  <!-- Sidebar diisi otomatis oleh assets/js/common.js -->
+  <aside class="side" id="sidebar"></aside>
+
+  <main class="main">
+    <div class="between"><h1 id="judulHalaman"></h1><span class="text-mut">Minggu, 29 November 2026</span></div>
+
+    <!-- RINGKASAN -->
+    <div class="stat-grid" id="stat" data-bagian="ringkasan"></div>
+    <!-- DENAH KONDISI ASET -->
+    <section class="panel" data-bagian="ringkasan">
+      <div class="between"><h2>Denah kondisi aset</h2>
+        <div class="inline"><span class="pill ok">Baik</span><span class="pill warn">Rusak ringan</span><span class="pill bad">Rusak berat</span></div></div>
+      <div class="denah" id="denah"></div>
+      <div class="item" id="detailAset"></div>
+    </section>
+    <section class="panel" data-bagian="ringkasan"><h2>Tiket menunggu verifikasi</h2><div class="d-grid gap-3" id="daftarVerifikasi"></div></section>
+
+    <!-- JADWAL -->
+    <div class="two-col" data-bagian="jadwal">
+      <section class="panel col-wide">
+        <div class="between"><h2 id="judulKalender"></h2><button class="btn" id="btnBulan" type="button"></button></div>
+        <div class="kalender text-mut small"><span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span></div>
+        <div class="kalender" id="kalender"></div>
+        <div class="table-responsive"><table class="table">
+          <thead><tr><th>Tanggal</th><th>Aset</th><th>Perawatan</th><th>Teknisi</th><th>Interval</th><th>Status</th></tr></thead>
+          <tbody id="tabelJadwal"></tbody>
+        </table></div>
+      </section>
+      <form class="panel col-narrow" id="formJadwal">
+        <h2>Tambah jadwal</h2>
+        <div class=""><label class="form-label" for="jAset">Aset</label><select class="form-select" id="jAset"></select></div>
+        <div class=""><label class="form-label" for="jTeknisi">Teknisi</label><select class="form-select" id="jTeknisi"></select></div>
+        <div class=""><label class="form-label" for="jTanggal">Tanggal rencana</label><input class="form-control" id="jTanggal" type="date" required></div>
+        <div class=""><label class="form-label" for="jInterval">Interval (hari)</label><input class="form-control" id="jInterval" type="number" min="1" value="90" required></div>
+        <div class=""><label class="form-label" for="jJenis">Jenis perawatan</label><input class="form-control" id="jJenis" required maxlength="100" placeholder="Contoh: Cuci AC"></div>
+        <div class=""><label class="form-label" for="jKet">Keterangan</label><textarea class="form-control" id="jKet" rows="2" ></textarea></div>
+        <button class="btn btn-primary" type="submit">Simpan jadwal</button>
+      </form>
+    </div>
+
+    <!-- DATA ASET -->
+    <section class="panel" data-bagian="aset">
+      <div class=""><label class="form-label" for="cariAset">Cari aset</label><input class="form-control" id="cariAset" placeholder="Ketik kode, nama, atau lokasi"></div>
+      <div class="table-responsive"><table class="table">
+          <thead><tr><th>Kode aset</th><th>Nama dan merek</th><th>Kategori</th><th>Lokasi</th><th>Perolehan</th><th>Nilai</th><th>Kondisi</th><th>Status</th></tr></thead>
+          <tbody id="tabelAset"></tbody>
+        </table></div>
+    </section>
+    <form class="panel" id="formAset" data-bagian="aset">
+      <h2>Tambah aset</h2>
+      <div class="row g-3">
+        <div class="col-md-4"><label class="form-label" for="aKode">Kode aset</label><input class="form-control" id="aKode" required maxlength="30" placeholder="AST-ELK-005"></div>
+        <div class="col-md-4"><label class="form-label" for="aNama">Nama aset</label><input class="form-control" id="aNama" required maxlength="100"></div>
+        <div class="col-md-4"><label class="form-label" for="aMerk">Merek dan tipe</label><input class="form-control" id="aMerk" maxlength="100"></div>
+        <div class="col-md-3"><label class="form-label" for="aKategori">Kategori</label><select class="form-select" id="aKategori"></select></div>
+        <div class="col-md-3"><label class="form-label" for="aLokasi">Lokasi</label><select class="form-select" id="aLokasi"></select></div>
+        <div class="col-md-3"><label class="form-label" for="aTanggal">Tanggal perolehan</label><input class="form-control" id="aTanggal" type="date" required></div>
+        <div class="col-md-3"><label class="form-label" for="aNilai">Nilai perolehan (Rp)</label><input class="form-control" id="aNilai" type="number" min="0" value="0"></div>
+      </div>
+      <button class="btn btn-primary align-self-start" type="submit">Simpan aset</button>
+    </form>
+
+    <!-- DATA MASTER -->
+    <section class="panel" data-bagian="master">
+      <div class="inline" id="tabMaster"></div>
+      <div class="table-responsive"><table class="table"><thead id="kepalaMaster"></thead><tbody id="isiMaster"></tbody></table></div>
+    </section>
+
+    <!-- SUKU CADANG -->
+    <section class="panel" data-bagian="stok">
+      <div class="table-responsive"><table class="table">
+          <thead><tr><th>Kode</th><th>Nama suku cadang</th><th>Stok</th><th>Harga satuan</th><th>Keterangan</th></tr></thead>
+          <tbody id="tabelStok"></tbody>
+        </table></div>
+    </section>
+  </main>
+</div>
+<div class="notif" id="notif" role="status"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

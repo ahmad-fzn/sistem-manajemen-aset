@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar akun | SiRawat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link href="assets/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="login">
+  <div class="login-hero">
+    <span class="tag-aset align-self-start">SiRawat</span>
+    <p class="judul">Satu akun untuk ikut merawat aset.</p>
+    <p class="fs-6">Akun Pelapor bisa langsung dipakai. Akun Admin, Teknisi, dan Pimpinan perlu diaktifkan oleh Admin Sarpras.</p>
+  </div>
+  <div class="login-form">
+    <form class="w-100 d-grid gap-3" id="formDaftar" style="max-width: 360px">
+      <h1>Buat akun baru</h1>
+      <div><label class="form-label" for="nama">Nama lengkap</label>
+        <input class="form-control" id="nama" autocomplete="name" maxlength="100" required></div>
+      <div><label class="form-label" for="username">Username</label>
+        <input class="form-control" id="username" autocomplete="username" maxlength="50" required placeholder="4 karakter atau lebih, tanpa spasi"></div>
+      <div><label class="form-label" for="telp">Nomor telepon/WhatsApp (opsional)</label>
+        <input class="form-control" id="telp" type="tel" autocomplete="tel" maxlength="20"></div>
+      <div><label class="form-label" for="role">Daftar sebagai</label>
+        <select class="form-select" id="role" required>
+          <option value="pelapor">Pelapor / Staf Unit</option>
+          <option value="admin">Admin Sarpras</option>
+          <option value="teknisi">Teknisi Maintenance</option>
+          <option value="pimpinan">Pimpinan / Kepala Sarpras</option>
+        </select>
+        <p class="text-mut small mt-1" id="infoRole"></p></div>
+      <div><label class="form-label" for="password">Password</label>
+        <input class="form-control" id="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Minimal 8 karakter"></div>
+      <div><label class="form-label" for="ulangi">Ulangi password</label>
+        <input class="form-control" id="ulangi" type="password" autocomplete="new-password" required></div>
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="lihat"><label class="form-check-label" for="lihat">Tampilkan password</label></div>
+      <p id="pesanError" role="alert"></p>
+      <button class="btn btn-primary" type="submit">Daftar</button>
+      <p>Sudah punya akun? <a href="index.html">Masuk di sini</a></p>
+    </form>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/register.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pimpinan | SiRawat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link href="assets/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="shell">
+  <!-- Sidebar diisi otomatis oleh assets/js/common.js -->
+  <aside class="side" id="sidebar"></aside>
+
+  <main class="main">
+    <div class="between"><h1 id="judulHalaman"></h1><span class="text-mut">Minggu, 29 November 2026</span></div>
+
+    <!-- DASHBOARD -->
+    <div class="stat-grid" id="stat" data-bagian="dashboard"></div>
+    <section class="panel" data-bagian="dashboard"><h2>Menunggu persetujuan anggaran</h2><div class="d-grid gap-3" id="daftarApproval"></div></section>
+    <!-- DENAH KONDISI ASET -->
+    <section class="panel" data-bagian="dashboard">
+      <div class="between"><h2>Denah kondisi aset</h2>
+        <div class="inline"><span class="pill ok">Baik</span><span class="pill warn">Rusak ringan</span><span class="pill bad">Rusak berat</span></div></div>
+      <div class="denah" id="denah"></div>
+      <div class="item" id="detailAset"></div>
+    </section>
+    <section class="panel" data-bagian="dashboard"><h2>Realisasi biaya per kategori</h2><div class="d-grid gap-2" id="grafikBiaya"></div></section>
+
+    <!-- LAPORAN -->
+    <section class="panel" data-bagian="laporan">
+      <div class="between"><h2>Rekapitulasi pemeliharaan</h2><button class="btn no-print" type="button" onclick="window.print()">Cetak laporan</button></div>
+      <div class="table-responsive"><table class="table">
+          <thead><tr><th>Tanggal</th><th>Aset</th><th>Tindakan</th><th>Teknisi</th><th>Status</th><th>Total biaya</th></tr></thead>
+          <tbody id="tabelLaporan"></tbody>
+        </table></div>
+      <p class="fw-semibold" id="totalRealisasi"></p>
+    </section>
+  </main>
+</div>
+<div class="notif" id="notif" role="status"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/pimpinan.js"></script>
+</body>
+</html>
